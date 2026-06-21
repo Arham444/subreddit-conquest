@@ -4,13 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="game.css" />
-    <title>Phaser - Template</title>
+    <title>Subreddit Conquest</title>
   </head>
 
   <body>
     <div id="app">
+      <!-- Phaser Canvas Container -->
       <div id="game-container"></div>
+
+      <!-- Floating Controls -->
+      <div class="top-controls">
+        <button id="leaderboard-toggle-btn" class="btn-premium">🏆 Leaderboard</button>
+      </div>
+
+      <!-- Sidebar: Leaderboards -->
+      <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h3>🏆 Rankings</h3>
+          <button id="sidebar-close-btn" class="close-btn">&times;</button>
+        </div>
+        
+        <div>
+          <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.5px;">Top Subreddits</h4>
+          <div id="factions-list" class="leaderboard-list">
+            <!-- Factions populated dynamically -->
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #34d399; text-transform: uppercase; letter-spacing: 0.5px;">Top Contributors</h4>
+          <div id="contributors-list" class="leaderboard-list">
+            <!-- Contributors populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Faction Registration -->
+      <div id="faction-modal" class="modal-overlay">
+        <div class="modal-card">
+          <h2>⚔️ Claim Your Faction</h2>
+          <p>Welcome to Subreddit Conquest! You represent a subreddit in this global territory war. Select a faction to start claiming land.</p>
+          
+          <div class="input-container">
+            <label for="faction-name-input">Subreddit Name</label>
+            <input type="text" id="faction-name-input" class="modal-input" placeholder="e.g., r/funny or r/gaming" autocomplete="off" />
+          </div>
+
+          <p id="faction-error" class="modal-error"></p>
+
+          <button id="faction-submit-btn" class="btn-primary">Join the Conquest</button>
+        </div>
+      </div>
     </div>
+
+    <!-- Entry Script -->
     <script type="module" src="game.ts"></script>
   </body>
 </html>

@@ -1,6 +1,11 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "<% name %>",
+  "name": "subconquest",
+  "permissions": [
+    "redis",
+    "realtime",
+    "scheduler"
+  ],
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -20,26 +25,24 @@
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "<% name %>",
+        "label": "⚔️ Start Subreddit Conquest",
+        "description": "Create a new Subreddit Conquest interactive post",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
       }
     ]
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
-  },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-reset": {
+        "endpoint": "/internal/scheduler/daily-reset",
+        "cron": "0 0 * * *"
+      }
+    }
   },
   "scripts": {
     "build": "vite build",
